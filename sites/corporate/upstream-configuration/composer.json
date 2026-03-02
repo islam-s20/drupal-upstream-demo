@@ -1,0 +1,26 @@
+{
+    "name": "pantheon-upstreams/upstream-configuration",
+    "description": "Shared upstream dependencies for all child sites.",
+    "type": "project",
+    "version": "1.0.0",
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://packages.drupal.org/8"
+        }
+    ],
+    "require": {
+        "drupal/admin_toolbar": "^3.5",
+        "drupal/pathauto": "^1.13",
+        "drupal/metatag": "^2.1",
+        "drupal/redirect": "^1.10",
+        "drupal/config_split": "^2.0",
+        "drupal/jsonapi_extras": "^3.25",
+        "drupal/simple_oauth": "^6.0",
+        "drupal/consumers": "^1.19",
+        "drupal/pantheon_advanced_page_cache": "^2.2"
+    },
+    "extra": {
+        "_README": "This upstream provides shared modules for all child sites. Bump the version number when making changes so Composer detects updates. Use `composer upstream-require drupal/module_name` from the project root to add dependencies."
+    }
+}

@@ -1,0 +1,26 @@
+api_version: 1
+
+# Nested docroot: Drupal lives in web/ subdirectory.
+web_docroot: true
+
+# Integrated Composer: dependencies are built during deployment.
+build_step: true
+
+# Enforce HTTPS (transitional allows HTTP fallback during migration).
+enforce_https: transitional
+
+# PHP 8.3 — minimum for Drupal 11.
+php_version: 8.3
+
+# MariaDB 10.6 — Pantheon's latest supported version.
+database:
+  version: 10.6
+
+# Drush 13 — compatible with Drupal 11.
+drush_version: 13
+
+# Protect sensitive directories from web access.
+protected_web_paths:
+  - /private/
+  - /sites/default/files/private/
+  - /sites/default/files/config/

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<ruleset name="Drupal Custom Upstream">
+  <description>PHP CodeSniffer configuration for the Custom Upstream.</description>
+
+  <!-- Scan custom modules and themes only (not contrib). -->
+  <file>web/modules/custom</file>
+  <file>web/themes/custom</file>
+
+  <!-- Drupal coding standards. -->
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+
+  <!-- File extensions to check. -->
+  <arg name="extensions" value="php,module,install,theme,inc,profile"/>
+
+  <!-- Show progress and use colors. -->
+  <arg value="sp"/>
+  <arg name="colors"/>
+
+  <!-- Ignore vendor and node_modules. -->
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+</ruleset>

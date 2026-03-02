@@ -1,0 +1,8 @@
+name: 'Demo Shared'
+type: module
+description: 'Shared functionality across all sites in the Custom Upstream. Use this module as a template for upstream-level custom code.'
+package: Demo
+core_version_requirement: ^11
+dependencies:
+  - drupal:jsonapi
+  - pathauto:pathauto

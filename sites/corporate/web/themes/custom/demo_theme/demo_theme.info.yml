@@ -1,0 +1,19 @@
+name: 'Demo Theme'
+type: theme
+description: 'Shared base theme for all sites in the Custom Upstream.'
+package: Demo
+core_version_requirement: ^11
+base theme: claro
+regions:
+  header: Header
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu'
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  help: Help
+  content: Content
+  sidebar_first: 'First sidebar'
+  sidebar_second: 'Second sidebar'
+  footer: Footer
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'

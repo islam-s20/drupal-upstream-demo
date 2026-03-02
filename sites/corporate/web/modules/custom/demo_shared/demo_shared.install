@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * Install, update, and uninstall functions for the demo_shared module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function demo_shared_install(): void {
+  \Drupal::messenger()->addMessage(t('Demo Shared module has been installed.'));
+}

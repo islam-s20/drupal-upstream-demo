@@ -1,0 +1,38 @@
+parameters:
+  # CORS configuration.
+  #
+  # By default, CORS is disabled. Headless sites must enable CORS and
+  # configure allowedOrigins to include the frontend domain.
+  #
+  # To enable for a headless site, override this file at the site level
+  # or use a services.local.yml:
+  #
+  #   parameters:
+  #     cors.config:
+  #       enabled: true
+  #       allowedHeaders:
+  #         - Content-Type
+  #         - Access-Control-Allow-Headers
+  #         - Authorization
+  #         - X-CSRF-Token
+  #       allowedMethods:
+  #         - GET
+  #         - POST
+  #         - PATCH
+  #         - DELETE
+  #         - OPTIONS
+  #       allowedOrigins:
+  #         - https://your-nextjs-site.vercel.app
+  #         - http://localhost:3000
+  #       exposedHeaders: false
+  #       maxAge: 1000
+  #       supportsCredentials: true
+  #
+  cors.config:
+    enabled: false
+    allowedHeaders: []
+    allowedMethods: []
+    allowedOrigins: ['*']
+    exposedHeaders: false
+    maxAge: false
+    supportsCredentials: false

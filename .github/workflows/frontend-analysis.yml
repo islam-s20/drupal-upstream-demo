@@ -1,0 +1,67 @@
+name: Frontend Static Analysis
+
+on:
+  push:
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-analysis.yml'
+  pull_request:
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-analysis.yml'
+
+jobs:
+  lint-and-typecheck:
+    name: ESLint + TypeScript
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npx eslint .
+        env:
+          NEXT_PUBLIC_DRUPAL_BASE_URL: https://example.pantheonsite.io
+
+      - name: Run TypeScript type checking
+        run: npx tsc --noEmit
+        env:
+          NEXT_PUBLIC_DRUPAL_BASE_URL: https://example.pantheonsite.io
+
+  build:
+    name: Next.js Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npx next build
+        env:
+          NEXT_PUBLIC_DRUPAL_BASE_URL: https://example.pantheonsite.io
